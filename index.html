@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Большая игра — профориентационная игра для подростков: 4 часа, 7 жизненных путей, разбор с психологом.">
+<title>Большая игра</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: яркий плакат для подростков и их родителей
+   IDEA карта игрового города: зал, станции-пути, бюро, таблица лидеров, люди в движении
+   PICTURE большая иллюстрированная карта зала с 7 путями и толпой фишек-игроков
+   COLOUR солнечно-жёлтый фон первого экрана, чернила, ультрамарин, коралл
+   TYPE Unbounded 800 + Manrope
+   LAYOUT ноутбук: заголовок сверху, карта во всю ширину под ним; телефон: заголовок, карта, факты */
+:root{color-scheme:light dark;--sun:light-dark(#FFD23F,#3a2f05);--bg:light-dark(#FFFBEF,#14131A);--ink:light-dark(#17161C,#F4F1E8);--soft:light-dark(#4B4856,#C6C2D2);--blue:light-dark(#3B37E6,#8C8AFF);--coral:light-dark(#FF5A36,#FF7D5E);--card:light-dark(#FFFFFF,#1F1E27);--line:light-dark(#E9E1C9,#33313F);--mint:light-dark(#BFF0D4,#1D3A2C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:800;max-width:18ch}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.name{font-size:clamp(46px,8vw,104px);font-weight:800}
+.lead{font-size:clamp(18px,1.8vw,22px);max-width:36ch;margin-top:16px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800;padding:16px 26px;border-radius:999px;white-space:nowrap}
+.btn:hover{background:var(--blue);color:#fff}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.map{margin-top:28px;border-radius:28px;overflow:hidden;background:var(--bg);border:3px solid var(--ink)}
+.map svg{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
+.facts div{padding:14px 16px 0 0}
+.facts b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(24px,3vw,34px);white-space:nowrap}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:36px}
+.sec-head p{max-width:46ch;color:var(--soft)}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.get{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.get svg{width:64px;height:64px}
+.get p{color:var(--soft)}
+.parents{background:var(--blue);color:#fff}
+.parents .sec-head p{color:#E3E2FF}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.oldticket{background:#FFFBEF;color:#17161C;border-radius:20px;padding:24px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 #17161C}
+.ticket h3{margin-bottom:12px}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed #BDB5A0;font-size:15px}
+.trow span:last-child{font-weight:800;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:#E9E1C9;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:5px;background:#3B37E6}
+.sheet{background:#FFFBEF;color:#17161C;border:4px solid #17161C;border-radius:22px;box-shadow:10px 10px 0 #17161C;overflow:hidden}
+.sheet-top,.sheet-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:12px 20px;background:#17161C;color:#FFD23F;font:800 15px/1.3 Unbounded,sans-serif}
+.sheet-foot{background:#FFD23F;color:#17161C;font:600 14px/1.4 Manrope,sans-serif}
+.sheet-body{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;padding:18px 20px;align-items:center}
+.hero-pic{width:100%;height:auto}
+.skills{display:grid;gap:9px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;font-weight:700}
+.pips{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.pips i{height:11px;border-radius:3px;background:#E9E1C9;border:2px solid #17161C}
+.pips i.on{background:var(--c)}
+@media(max-width:420px){.sheet-body{grid-template-columns:minmax(0,1fr)}.hero-pic{width:130px;justify-self:center}}
+.plist{display:grid;gap:16px}
+.plist div{border-left:4px solid #FFD23F;padding-left:16px}
+.plist p{color:#E3E2FF}
+.fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.chip{border-radius:20px;padding:20px;font-weight:600}
+.chip b{display:block;font-family:Unbounded,sans-serif;font-size:19px;margin-bottom:6px}
+.c1{background:var(--sun)}.c2{background:var(--mint)}.c3{background:color-mix(in srgb,var(--coral) 22%,var(--bg))}.c4{background:color-mix(in srgb,var(--blue) 18%,var(--bg))}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 20px/44px Unbounded,sans-serif;text-align:center}
+.step::after{content:"";position:absolute;top:21px;left:56px;right:-12px;border-top:3px dashed var(--line)}
+.step:last-child::after{display:none}
+.step p{color:var(--soft);margin-top:8px}
+.photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.ph{position:relative;border-radius:22px;overflow:hidden;min-height:260px;background:var(--card);border:2px dashed var(--soft)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph span{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px}
+.formats{width:100%;border-collapse:collapse;font-size:16px}
+.formats th,.formats td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.formats th{font-size:14px;color:var(--soft);font-weight:600}
+.formats td:first-child{font-weight:800}
+.scroll{overflow-x:auto}
+.cta{background:var(--ink);color:var(--bg)}
+.cta h2{color:var(--sun);max-width:16ch}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.cta p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));margin-top:14px;max-width:42ch}
+.contact{border:2px solid color-mix(in srgb,var(--bg) 30%,var(--ink));border-radius:22px;padding:24px;display:grid;gap:8px}
+.contact .btn{background:var(--sun);color:#17161C;justify-self:start;margin-top:8px}
+.note{font-size:13px;color:var(--soft);margin-top:24px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media(max-width:820px){.pgrid,.cta-grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2)::after{display:none}.photos{grid-template-columns:1fr 1fr}.photos .ph:first-child{grid-column:1/-1}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.photos{grid-template-columns:minmax(0,1fr)}.ph{min-height:200px}}
+@media(prefers-reduced-motion:no-preference){.walker{animation:walk 9s ease-in-out infinite alternate}}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(40px)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<h1 class="name">Большая игра</h1>
+<p class="lead">4 часа в живом городе, где подросток пробует 7 жизненных путей на настоящих людях и узнаёт, что ему по-настоящему подходит.</p>
+</div>
+<a class="btn" href="#contact">Провести игру у нас</a>
+</div>
+<div class="map" aria-label="Схема игрового города: зал со станциями путей, бюро по трудоустройству, таблицей лидеров и игроками">
+<svg id="city" viewBox="0 0 1200 460" role="img" aria-label="Карта игрового города"></svg>
+</div>
+<div class="facts">
+<div><b>4 часа</b>живой игры без лекций</div>
+<div><b>7 путей</b>от бизнеса до науки</div>
+<div><b>от 20</b>участников, лучше 25–35</div>
+<div><b>2 взрослых</b>остальное ведут сами подростки</div>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head"><h2>Что получит подросток</h2><p>Не тест и не лекция про профессии, а опыт, который запоминается: сделал сам, договорился сам, ошибся сам.</p></div>
+<div class="gets" id="gets"></div>
+</div>
+</section>
+
+<section class="band parents">
+<div class="wrap pgrid">
+<div>
+<div class="sec-head"><h2>Что получат родители</h2><p>После игры у вас на руках не впечатления «было весело», а наблюдения специалиста.</p></div>
+<div class="plist">
+<div><h3>Лист персонажа</h3><p>Как в RPG: какие пути ребёнок прокачал, до какого задания дошёл в каждом, где бросил и что выбрал: деньги или пользу.</p></div>
+<div><h3>Разбор с психологом</h3><p>После игры ребёнок обсуждает свой лист персонажа с психологом в мини-группе. Подробный личный разбор можно заказать отдельно.</p></div>
+<div><h3>Повод поговорить</h3><p>С карточкой можно прийти на индивидуальную профориентационную консультацию.</p></div>
+</div>
+</div>
+<div class="sheet" aria-label="Пример листа персонажа: прокачка путей после игры">
+<div class="sheet-top"><span>Лист персонажа · Саша, 15</span><span>ур. 7</span></div>
+<div class="sheet-body">
+<svg class="hero-pic" viewBox="0 0 200 260" role="img" aria-label="Нарисованный подросток в худи с рюкзаком машет рукой">
+<ellipse cx="100" cy="250" rx="62" ry="8" fill="#17161C" opacity=".18"/>
+<rect x="70" y="190" width="24" height="56" rx="10" fill="#2B2A6B"/><rect x="106" y="190" width="24" height="56" rx="10" fill="#2B2A6B"/>
+<rect x="62" y="238" width="36" height="12" rx="6" fill="#FFFBEF" stroke="#17161C" stroke-width="3"/><rect x="102" y="238" width="36" height="12" rx="6" fill="#FFFBEF" stroke="#17161C" stroke-width="3"/>
+<rect x="132" y="112" width="30" height="62" rx="10" fill="#FF5A36" stroke="#17161C" stroke-width="3"/>
+<path d="M58 118 Q60 100 100 98 Q140 100 142 118 L146 200 H54 Z" fill="#FFD23F" stroke="#17161C" stroke-width="4"/>
+<path d="M84 150 H116 V170 H84 Z" fill="none" stroke="#17161C" stroke-width="3"/>
+<path d="M58 122 Q34 128 30 96 Q28 80 36 70" fill="none" stroke="#FFD23F" stroke-width="16" stroke-linecap="round"/>
+<path d="M58 122 Q34 128 30 96 Q28 80 36 70" fill="none" stroke="#17161C" stroke-width="3" stroke-linecap="round" opacity=".0"/>
+<circle cx="37" cy="64" r="11" fill="#F2C29B" stroke="#17161C" stroke-width="3"/>
+<path d="M142 122 Q156 150 150 176" fill="none" stroke="#FFD23F" stroke-width="16" stroke-linecap="round"/>
+<circle cx="150" cy="182" r="10" fill="#F2C29B" stroke="#17161C" stroke-width="3"/>
+<rect x="88" y="84" width="24" height="18" fill="#F2C29B"/>
+<circle cx="100" cy="58" r="34" fill="#F2C29B" stroke="#17161C" stroke-width="4"/>
+<path d="M66 54 Q70 18 104 22 Q134 24 136 52 Q120 40 104 44 Q86 36 66 54 Z" fill="#17161C"/>
+<circle cx="88" cy="60" r="4" fill="#17161C"/><circle cx="114" cy="60" r="4" fill="#17161C"/>
+<path d="M88 76 Q100 86 114 75" fill="none" stroke="#17161C" stroke-width="3" stroke-linecap="round"/>
+<path d="M64 76 Q60 96 74 100 M136 76 Q140 96 126 100" fill="none" stroke="#3B37E6" stroke-width="6" stroke-linecap="round"/>
+<rect x="56" y="64" width="12" height="22" rx="5" fill="#3B37E6"/><rect x="132" y="64" width="12" height="22" rx="5" fill="#3B37E6"/>
+</svg>
+<div class="skills" id="skills"></div>
+</div>
+<div class="sheet-foot"><span>Выбор: <b>польза &gt; деньги</b></span><span>Сильная сторона: <b>объяснять и учить</b></span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head"><h2>Почему это не скучно</h2><p>Город живёт сам: игроки торгуются, нанимают, спорят и рискуют.</p></div>
+<div class="fun">
+<div class="chip c1"><b>Настоящие сделки</b>Чек, договор, подпись личным знаком. Продай, найми, найди спонсора.</div>
+<div class="chip c2"><b>Таблица лидеров</b>Висит весь день и показывает, у кого больше денег. Но в финале её пересчитают.</div>
+<div class="chip c3"><b>Тёмная сторона</b>Казино, пирамида, полиция и тюрьма на 10 минут. Рискнёшь?</div>
+<div class="chip c4"><b>Секрет в финале</b>У каждого задания скрытый коэффициент пользы. Кто победил, узнают только в конце.</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><h2>Как проходит игра</h2><p>Правила объясняются за несколько минут, дальше игроки решают сами.</p></div>
+<div class="steps">
+<div class="step"><h3>Старт</h3><p>Каждый получает стартовые игровые деньги, бейдж с личной подписью и трудовую книжку.</p></div>
+<div class="step"><h3>Выбор пути</h3><p>В Бюро по трудоустройству берёшь задание на свой путь или устраиваешься на стабильную работу.</p></div>
+<div class="step"><h3>Игра</h3><p>Задания от простого к сложному: продать, нанять команду, собрать митинг, устроить концерт.</p></div>
+<div class="step"><h3>Финал и разбор</h3><p>Таблица лидеров перестраивается по скрытым коэффициентам, победителей награждают на месте. Потом каждый получает лист персонажа и разбирает свой путь с психологом в мини-группе.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><h2>Как это выглядит</h2><p>Сюда встанут фото и видео с игр.</p></div>
+<div class="photos">
+<div class="ph"><svg class="scene" data-k="0" preserveAspectRatio="xMidYMax slice"></svg><span>Временная картинка: общий план зала</span></div>
+<div class="ph"><svg class="scene" data-k="1" preserveAspectRatio="xMidYMax slice"></svg><span>Временная картинка: сделка</span></div>
+<div class="ph"><svg class="scene" data-k="2" preserveAspectRatio="xMidYMax slice"></svg><span>Временная картинка: награждение</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><h2>Форматы</h2><p>Подбираем под школу, лагерь или выходной день.</p></div>
+<div class="scroll"><table class="formats">
+<thead><tr><th>Формат</th><th>Время</th><th>Участники</th><th>Для кого</th></tr></thead>
+<tbody>
+<tr><td>Большая игра</td><td>4 часа</td><td>от 20, лучше 25–35</td><td>школа, лагерь, фестиваль</td></tr>
+<tr><td>Мини-игра</td><td>1,5–2 часа</td><td>меньше 20</td><td>класс, клуб</td></tr>
+<tr><td>Лагерная смена</td><td>обсуждается</td><td>отряд или смена</td><td>весенние и летние лагеря</td></tr>
+<tr><td>Игра выходного дня</td><td>4 часа</td><td>от 20</td><td>родители, по билетам</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band cta" id="contact">
+<div class="wrap cta-grid">
+<div><h2>Проведём игру у вас</h2><p>Обсудим дату, возраст и число участников и подберём формат. Площадка: холл или спортзал и около 12 столов, всё остальное привозим сами.</p></div>
+<div class="contact">
+<b>Илья, психолог и автор игры</b>
+<span>Телефон: +7 (900) 000-00-00</span>
+<span>Telegram: появится здесь</span>
+<a class="btn" href="#contact">Написать</a>
+</div>
+</div>
+<p class="note" style="color:inherit;opacity:.7">Контакты, пример карточки и картинки временные, их заменим на настоящие.</p>
+</section>
+<footer>Большая игра · профориентационная игра для подростков</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const gets=[
+['Попробует 7 путей','Бизнес, своё дело, наука, творчество, политика, госслужба и даже «тёмная сторона». За один день.','M10 50 L32 12 L54 50 Z','var(--coral)'],
+['Узнает свой потолок','Где идёт легко, а где упирается. Это видно по тому, до какого задания он дошёл.','M8 52 H24 V36 H40 V20 H56','var(--blue)'],
+['Научится договариваться','Продать незнакомцу, нанять команду, найти спонсора. На людях, которым это «не нужно», как в жизни.','M14 32 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M30 32 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0','var(--coral)'],
+['Почувствует цену выбора','Быстрые деньги для себя или польза для всех. Без нотаций: вывод он сделает сам.','M32 8 V56 M12 20 H52 M12 20 L4 38 H20 Z M52 20 L44 38 H60 Z','var(--blue)'],
+['Поборется за победу','Весь день видно, кто впереди. В финале общий зачёт и награждение прямо на месте игры.','M20 10 H44 V26 a12 12 0 0 1 -24 0 Z M32 38 V50 M22 54 H42','var(--coral)'],
+['Осознает, что с ним было','С листом персонажа на руках обсуждает с психологом, как действовал и что выбрал бы иначе. Это не «было весело», а понимание себя.','M32 10 a18 18 0 1 0 0.1 0 M24 30 h0.1 M40 30 h0.1 M24 40 q8 7 16 0','var(--blue)']];
+document.getElementById('gets').innerHTML=gets.map(g=>`<div class="get"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="${g[2]}" fill="none" stroke="${g[3]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join('');
+
+const sk=[['Учёный',5,'#1FA36B'],['Политик',3,'#FF8A00'],['Творец',3,'#E04FA8'],['Бизнесмен',2,'#FF5A36'],['Своё дело',1,'#3B37E6'],['Госслужба',0,'#22A6C8'],['Риск и обман',0,'#17161C']];
+document.getElementById('skills').innerHTML=sk.map(k=>`<div class="sk" style="--c:${k[2]}"><span>${k[0]}</span><span>${k[1]}/5</span><div class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<k[1]?'on':''}"></i>`).join('')}</div></div>`).join('');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const st=[['Бизнес','#FF5A36'],['Своё дело','#3B37E6'],['Наука','#1FA36B'],['Творчество','#E04FA8'],['Политика','#FF8A00'],['Риск и обман','#17161C'],['Благо','#22A6C8']];
+const city=document.getElementById('city');
+let s=`<rect width="1200" height="460" fill="var(--bg)"/>`;
+s+=`<rect x="20" y="20" width="1160" height="420" rx="20" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="10 10"/>`;
+const pos=[[50,48],[340,48],[630,48],[905,48],[50,320],[905,320],[630,320]];
+st.forEach((t,i)=>{const[x,y]=pos[i];s+=`<g><rect x="${x}" y="${y}" width="250" height="92" rx="16" fill="${t[1]}"/><rect x="${x+16}" y="${y+16}" width="40" height="40" rx="8" fill="#FFFBEF" opacity=".9"/><text x="${x+70}" y="${y+46}" font-family="Unbounded,sans-serif" font-weight="800" font-size="17" fill="#FFFBEF">${t[0]}</text><text x="${x+70}" y="${y+74}" font-family="Manrope,sans-serif" font-size="15" fill="#FFFBEF" opacity=".85">5 заданий</text></g>`});
+s+=`<g><rect x="380" y="190" width="440" height="84" rx="18" fill="var(--ink)"/><text x="600" y="226" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="22" fill="var(--sun)">Бюро по трудоустройству</text><text x="600" y="254" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" fill="var(--bg)">задания, работа, контракты</text></g>`;
+s+=`<g><rect x="350" y="330" width="230" height="86" rx="14" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/><text x="465" y="360" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="16" fill="#17161C">Лидеры</text><rect x="372" y="372" width="150" height="9" rx="4" fill="#17161C"/><rect x="372" y="390" width="110" height="9" rx="4" fill="#17161C" opacity=".6"/></g>`;
+const cols=['#FF5A36','#3B37E6','#1FA36B','#E04FA8','#FF8A00','#22A6C8','var(--ink)'];
+let people='';
+for(let i=0;i<46;i++){let x,y,ok=false,n=0;while(!ok&&n<40){x=40+rnd()*1120;y=150+rnd()*160;n++;ok=!(x>370&&x<830&&y>180&&y<284)}
+const c=cols[Math.floor(rnd()*cols.length)];people+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="11" fill="${c}"/><circle cy="-17" r="7" fill="${c}"/></g>`}
+s+=`<g class="walker">${people}</g>`;
+city.innerHTML=s;
+
+const scene=(k,W,H)=>{let o=`<rect width="${W}" height="${H}" fill="${['var(--mint)','color-mix(in srgb,var(--coral) 20%,var(--bg))','color-mix(in srgb,var(--blue) 18%,var(--bg))'][k]}"/>`;
+const fig=(x,y,sc,c)=>`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-26" y="-70" width="52" height="80" rx="24" fill="${c}"/><circle cy="-92" r="20" fill="${c}"/></g>`;
+if(k===0){for(let i=0;i<9;i++){o+=fig(W*(0.08+i*0.105),H*0.98,0.8+rnd()*0.9,cols[i%6])}}
+if(k===1){o+=fig(W*0.3,H*0.98,2.1,'#FF5A36')+fig(W*0.72,H*0.98,2.1,'#3B37E6')+`<rect x="${W*0.42}" y="${H*0.38}" width="${W*0.16}" height="${H*0.22}" rx="6" fill="#FFFBEF" stroke="#17161C" stroke-width="3"/>`}
+if(k===2){o+=`<rect x="0" y="${H*0.62}" width="${W}" height="${H*0.38}" fill="var(--sun)"/>`+fig(W*0.5,H*0.66,1.8,'#E04FA8');for(let i=0;i<6;i++)o+=fig(W*(0.1+i*0.16),H*1.02,0.7,'var(--ink)')}
+return o};
+const draw=()=>document.querySelectorAll('.scene').forEach(el=>{const W=el.clientWidth||300,H=el.clientHeight||260;el.setAttribute('viewBox',`0 0 ${W} ${H}`);seed=11+(+el.dataset.k);el.innerHTML=scene(+el.dataset.k,W,H)});
+const ro=new ResizeObserver(draw);document.querySelectorAll('.scene').forEach(el=>ro.observe(el));draw();
+}
+</script>
+
+</body>
+</html>
